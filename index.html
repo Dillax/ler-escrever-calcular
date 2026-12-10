@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f45" />
+  <meta name="description" content="Aplicativo educativo para ajudar crianças na formação, escrita e pronúncia de palavras." />
+  <title>Fala & Escreve</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧩</span>
+        <h1>FALA &amp; ESCREVE</h1>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="stars-badge" title="Estrelas conquistadas">
+          <span aria-hidden="true">⭐</span>
+          <span id="stars-count">0</span>
+        </div>
+
+        <label class="sr-only" for="level-select">Nível de dificuldade</label>
+        <select id="level-select" class="level-select">
+          <option value="smart">🧠 TREINO INTELIGENTE</option>
+          <option value="1" selected>NÍVEL 1 (FÁCIL)</option>
+          <option value="2">NÍVEL 2 (MÉDIO)</option>
+          <option value="3">NÍVEL 3 (DESAFIO)</option>
+          <option value="custom">MINHAS PALAVRAS</option>
+        </select>
+
+        <button id="btn-parent" class="icon-btn" title="Área dos Pais" aria-label="Área dos Pais">⚙️</button>
+      </div>
+    </header>
+
+    <div class="goal"><span id="goal-text"></span><progress id="goal-bar" max="10" value="0"></progress></div>
+
+    <!-- Navegação entre as 3 habilidades -->
+    <nav class="mode-tabs" role="tablist" aria-label="Atividades">
+      <button class="tab-btn active" data-mode="formar" role="tab" aria-selected="true">
+        <span>🧱</span> FORMAR
+      </button>
+      <button class="tab-btn" data-mode="escrever" role="tab" aria-selected="false">
+        <span>✏️</span> ESCREVER
+      </button>
+      <button class="tab-btn" data-mode="pronunciar" role="tab" aria-selected="false">
+        <span>🎤</span> PRONUNCIAR
+      </button>
+      <button class="tab-btn" data-mode="ouvir" role="tab" aria-selected="false"><span>👂</span> OUVIR</button>
+      <button class="tab-btn" data-mode="matematica" role="tab" aria-selected="false"><span>🔢</span> NÚMEROS</button>
+    </nav>
+
+    <!-- Cartão da Palavra Atual -->
+    <main class="workspace">
+      <section class="word-header-card">
+        <button id="btn-prev-word" class="nav-arrow" aria-label="Palavra anterior">◀</button>
+
+        <div class="word-visual">
+          <div id="word-emoji" class="emoji-display" aria-hidden="true">⚽</div>
+          <div id="word-progress" class="word-progress">1 / 6</div>
+          <div class="audio-actions">
+            <button id="btn-speak-word" class="btn btn-primary btn-sm">🔊 OUVIR PALAVRA</button>
+            <button id="btn-speak-syllables" class="btn btn-secondary btn-sm">🐢 SÍLABA POR SÍLABA</button>
+          </div>
+        </div>
+
+        <button id="btn-next-word" class="nav-arrow" aria-label="Próxima palavra">▶</button>
+      </section>
+
+      <section id="mode-ouvir" class="mode-panel" aria-label="Ouvir e encontrar">
+        <p class="instruction">OUÇA E TOQUE NA PALAVRA CERTA:</p>
+        <div id="choices" class="choices"></div>
+      </section>
+
+      <section id="mode-matematica" class="mode-panel" aria-label="Matemática">
+        <div id="math-kinds" class="panel-actions"></div>
+        <p id="math-ask" class="instruction" aria-live="polite"></p>
+        <button id="btn-math-repeat" class="btn btn-primary btn-sm">🔊 OUVIR</button>
+        <div id="math-show"></div>
+        <div id="math-options" class="choices"></div>
+      </section>
+
+      <!-- MÓDULO 1: FORMAR PALAVRAS -->
+      <section id="mode-formar" class="mode-panel active" aria-label="Formar palavras">
+        <p class="instruction">TOQUE NAS SÍLABAS NA ORDEM CERTA PARA MONTAR A PALAVRA:</p>
+
+        <div id="word-slots" class="word-slots" aria-live="polite"></div>
+
+        <div id="syllable-bank" class="syllable-bank"></div>
+
+        <div class="panel-actions">
+          <button id="btn-formar-reset" class="btn btn-outline">🔄 RECOMEÇAR</button>
+        </div>
+      </section>
+
+      <!-- MÓDULO 2: ESCREVER (TRAÇADO GUIADO) -->
+      <section id="mode-escrever" class="mode-panel" aria-label="Escrever palavras">
+        <p class="instruction">PASSE O DEDO POR CIMA DA LETRA PARA ESCREVER:</p>
+
+        <div id="letter-pills" class="letter-pills"></div>
+
+        <div class="canvas-wrapper">
+          <canvas id="trace-canvas" width="360" height="260"></canvas>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-clear-canvas" class="btn btn-outline">🧹 APAGAR</button>
+          <button id="btn-prev-letter" class="btn btn-secondary">⬅️ LETRA ANTERIOR</button>
+          <button id="btn-next-letter" class="btn btn-success">PRÓXIMA LETRA ➡️</button>
+        </div>
+      </section>
+
+      <!-- MÓDULO 3: PRONUNCIAR -->
+      <section id="mode-pronunciar" class="mode-panel" aria-label="Pronunciar palavras">
+        <p class="instruction">TOQUE NAS SÍLABAS PARA OUVIR E DEPOIS FALE A PALAVRA NO MICROFONE:</p>
+
+        <div id="pronunciar-syllables" class="pronunciar-syllables"></div>
+
+        <div class="mic-area">
+          <button id="btn-mic" class="mic-btn" aria-label="Falar palavra">
+            <span class="mic-icon">🎤</span>
+            <span id="mic-label">TOCAR E FALAR</span>
+          </button>
+
+          <div id="stt-status" class="stt-status" aria-live="polite">
+            CLIQUE NO BOTÃO ACIMA E FALE BEM CLARO.
+          </div>
+          <div id="stt-heard" class="stt-heard"></div>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-manual-pass" class="btn btn-success btn-sm">
+            ✅ PRONUNCIEI CERTO (AJUDA DE ADULTO)
+          </button>
+        </div>
+      </section>
+    </main>
+    <button id="btn-install" class="btn btn-secondary install">📲 Instalar aplicativo</button>
+    <p id="install-help" hidden>Android (Chrome): menu ⋮ e "Instalar app" ou "Adicionar à tela inicial". iPhone (Safari): Compartilhar e "Adicionar à Tela de Início".</p>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="feedback-toast" class="feedback-toast hidden" role="status" aria-live="assertive"></div>
+
+  <!-- Modal Área dos Pais -->
+  <div id="parent-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Área dos Pais e Professores</h2>
+        <button id="btn-close-modal" class="icon-btn" aria-label="Fechar">✖</button>
+      </div>
+
+      <!-- Bloqueio simples para a criança não alterar configurações -->
+      <div id="parent-gate" class="modal-body">
+        <p>Para acessar, resolva a conta abaixo:</p>
+        <div class="gate-row">
+          <strong id="gate-question">5 + 3 = ?</strong>
+          <input id="gate-answer" type="number" inputmode="numeric" placeholder="Resposta" />
+          <button id="btn-gate-submit" class="btn btn-primary btn-sm">ENTRAR</button>
+        </div>
+        <p id="gate-error" class="error-text hidden">Resposta incorreta. Tente novamente.</p>
+      </div>
+
+      <!-- Conteúdo Administrativo -->
+      <div id="parent-content" class="modal-body hidden">
+        <div class="admin-block">
+          <h3>Progresso</h3>
+          <p id="stats-summary"></p>
+        </div>
+
+        <div class="admin-block">
+          <h3>Velocidade da Voz</h3>
+          <label for="speech-rate">Taxa de fala: <strong id="speech-rate-val">0.80x</strong></label>
+          <input id="speech-rate" type="range" min="0.55" max="1.05" step="0.05" value="0.80" />
+        </div>
+
+        <div class="admin-block">
+          <h3>Adicionar Palavra Personalizada</h3>
+          <p class="hint">Separe as sílabas com hífen (ex.: <code>CA-SA</code>, <code>BO-NE-CA</code>, <code>BRA-ÇO</code>).</p>
+          <form id="custom-word-form" class="custom-form">
+            <input id="input-syllables" type="text" placeholder="Sílabas (ex: PA-TO)" required />
+            <input id="input-emoji" type="text" placeholder="Emoji (ex: 🦆)" maxlength="4" required />
+            <button type="submit" class="btn btn-success btn-sm">ADICIONAR</button>
+          </form>
+          <ul id="custom-words-list" class="custom-list"></ul>
+        </div>
+
+        <div class="admin-block">
+          <h3>Relatório</h3>
+          <p id="report"></p>
+          <button id="btn-export" class="btn btn-primary btn-sm">BAIXAR PLANILHA (CSV)</button>
+        </div>
+
+        <div class="admin-block danger-zone">
+          <button id="btn-reset-progress" class="btn btn-danger btn-sm">ZERAR ESTRELAS E PROGRESSO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="credits">Desenvolvido por Robert Simão<br />Versão 7.0</footer>
+
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+  <script src="ui.js"></script>
+  <script src="math.js"></script>
+</body>
+</html>
