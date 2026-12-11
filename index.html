@@ -54,6 +54,7 @@
       </button>
       <button class="tab-btn" data-mode="ouvir" role="tab" aria-selected="false"><span>👂</span> OUVIR</button>
       <button class="tab-btn" data-mode="matematica" role="tab" aria-selected="false"><span>🔢</span> NÚMEROS</button>
+      <button class="tab-btn" data-mode="ler" role="tab" aria-selected="false"><span>📖</span> LER</button>
     </nav>
 
     <!-- Cartão da Palavra Atual -->
@@ -84,6 +85,14 @@
         <button id="btn-math-repeat" class="btn btn-primary btn-sm">🔊 OUVIR</button>
         <div id="math-show"></div>
         <div id="math-options" class="choices"></div>
+      </section>
+
+      <section id="mode-ler" class="mode-panel" aria-label="Leitura">
+        <h2 id="read-title"></h2>
+        <div id="read-lines"></div>
+        <p id="read-ask" class="instruction"></p>
+        <div id="read-options" class="choices"></div>
+        <button id="btn-next-text" class="btn btn-secondary">Próximo texto</button>
       </section>
 
       <!-- MÓDULO 1: FORMAR PALAVRAS -->
@@ -197,6 +206,11 @@
           <button id="btn-export" class="btn btn-primary btn-sm">BAIXAR PLANILHA (CSV)</button>
         </div>
 
+        <div class="admin-block">
+          <h3>Limite diário de atividades</h3>
+          <select id="limit-select" class="level-select"><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="0">Sem limite</option></select>
+        </div>
+
         <div class="admin-block danger-zone">
           <button id="btn-reset-progress" class="btn btn-danger btn-sm">ZERAR ESTRELAS E PROGRESSO</button>
         </div>
@@ -204,11 +218,13 @@
     </div>
   </div>
 
-  <footer class="credits">Desenvolvido por Robert Simão<br />Versão 7.0</footer>
+  <div id="day-lock" hidden><h2>🌟 MUITO BEM! POR HOJE É SÓ.</h2><p>VOLTE AMANHÃ PARA CONTINUAR.</p><button id="btn-adult" class="btn btn-secondary">Área do adulto</button></div>
+  <footer class="credits">Desenvolvido por Robert Simão<br />Versão 8.0</footer>
 
   <script src="app.js"></script>
   <script src="extras.js"></script>
   <script src="ui.js"></script>
   <script src="math.js"></script>
+  <script src="levels.js"></script>
 </body>
 </html>
