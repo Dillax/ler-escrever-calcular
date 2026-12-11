@@ -91,3 +91,7 @@ body{background:var(--bg) radial-gradient(#ffffff14 1.5px,transparent 1.5px) 0 0
 .line{display:flex;align-items:center;gap:6px;text-align:left;font-size:1.15rem;font-weight:700;padding:8px;border-radius:12px;margin-bottom:6px}.line span{flex:1}.line.read{background:#d9f4e4}
 .line .btn,#math-kinds .btn:not(.btn-secondary){background:#e8eefb}
 #day-lock{position:fixed;inset:0;background:#0b1f45;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}#day-lock[hidden]{display:none}
+#course{position:fixed;inset:0;background:#0b1f45;z-index:16;overflow:auto;padding:16px}#course[hidden]{display:none}
+#course-box{max-width:520px;margin:0 auto;background:#fff;color:#10264f;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center}
+#course-box progress{width:100%;accent-color:#f5b82e}#course-box h3,#course-box p{margin:0}#course-box .line{display:block;text-align:center}
+#course-box .btn:not(.btn-primary):not(.btn-success):not(.btn-secondary){background:#e8eefb}

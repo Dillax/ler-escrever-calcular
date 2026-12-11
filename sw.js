@@ -1,5 +1,5 @@
-const CACHE_NAME = "fala-escreve-v8";
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./extras.js", "./ui.js", "./math.js", "./levels.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "fala-escreve-v9";
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./extras.js", "./ui.js", "./math.js", "./levels.js", "./jornada.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));
   self.skipWaiting();

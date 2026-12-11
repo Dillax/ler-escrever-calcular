@@ -91,13 +91,13 @@ showGoal = () => {
   oldGoal();
   const n = today(), xp = smart.xp || 0;
   $("goal-bar").max = 100; $("goal-bar").value = xp % 100;
-  $("goal-text").textContent = `NÍVEL ${level()}: ${xp % 100} DE 100 XP. LIÇÃO: ${n % 10} DE 10. HOJE: ${n}${limit() ? ` DE ${limit()}` : ""}.`;
+  $("goal-text").textContent = `GRAU ${level()}: ${xp % 100} DE 100 XP. LIÇÃO: ${n % 10} DE 10. HOJE: ${n}${limit() ? ` DE ${limit()}` : ""}.`;
 };
 function gain(before) {
   smart.xp = (smart.xp || 0) + 10;
   localStorage.setItem(SKEY, JSON.stringify(smart));
   showGoal();
-  if (level() > before) { confetti(); say(`VOCÊ SUBIU PARA O NÍVEL ${level()}!`, "happy"); }
+  if (level() > before) { confetti(); say(`VOCÊ SUBIU PARA O GRAU ${level()}!`, "happy"); }
   else if (today() % 10 === 0) { confetti(); say("LIÇÃO COMPLETA! 🏆", "happy"); }
   setTimeout(checkLimit, 1600);
 }
